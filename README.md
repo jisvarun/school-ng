@@ -1,59 +1,72 @@
-# TodoNg
+# Brightwood Academy — Angular learning project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A responsive school website built with Angular 22 and Tailwind CSS 4. The app is designed as a hands-on Angular study project: follow the routes, components, templates, services, and reactive form while exploring the browser dev tools.
 
-## Development server
-
-To start a local development server, run:
+## Run the project
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Open `http://localhost:4200`. The app uses Angular's development server and reloads when source files change.
 
 ```bash
-ng generate component component-name
+npm run build       # Production build
+npm test            # Unit tests
+ng serve            # Same as npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Pages and Angular concepts
+
+| Page | Route | Concepts to explore |
+| --- | --- | --- |
+| Home | `/` | Standalone components, signal inputs, template control flow (`@for`), property/class bindings, `RouterLink` |
+| About | `/about` | Reusable template patterns, data-driven lists, responsive layouts |
+| Faculty | `/faculty` | Typed component data, list rendering, image bindings |
+| News | `/news` | `HttpClient`, dependency injection, RxJS, signals, loading/empty/error states |
+| Contact | `/contact` | Reactive forms, validators, form state, submit spinner, local persistence |
+| Submissions | `/submissions` | Shared service state, LocalStorage, date pipe, delete/clear actions |
+
+Other useful examples:
+
+- `src/app/app.routes.ts` — lazy-loaded standalone routes and page titles.
+- `src/app/app.config.ts` — router, HTTP client, and hydration providers.
+- `src/app/shared/` — shared header, footer, reusable signal-input stat card, and first-load preloader.
+- `src/app/data/` — injectable news and contact-submission services.
+- `src/styles.css` — Tailwind entry point, design tokens, and responsive site styles.
+
+## Free news API
+
+The journal requests public stories from the no-key [Hacker News Algolia Search API](https://hn.algolia.com/api). Search for a topic on `/news`; opening a result takes you to its original site. The API is community news, not an official school-news feed, and needs an internet connection.
+
+## Contact form storage
+
+Submissions are stored in this browser under the `brightwood-contact-submissions` LocalStorage key. They are not sent to a server and are not shared across browsers or devices. Use the **Contact submissions** link in the footer to inspect or remove saved messages.
+
+## Angular CLI commands
+
+Run commands from the project root. Angular CLI commands are available through `npx ng` or the installed `ng` command.
 
 ```bash
+# See all commands and options
+ng help
 ng generate --help
-```
 
-## Building
+# Generate standalone building blocks
+ng generate component pages/example-page --standalone --skip-tests
+ng generate service data/example
+ng generate interface data/example
+ng generate pipe shared/example --standalone
+ng generate directive shared/example --standalone
 
-To build the project run:
+# Generate a route guard (CLI asks which guard type to create)
+ng generate guard guards/example
 
-```bash
+# Run the app, tests, and production build
+ng serve
+ng test
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+For short forms, `ng g c`, `ng g s`, `ng g i`, `ng g p`, `ng g d`, and `ng g g` correspond to component, service, interface, pipe, directive, and guard.
